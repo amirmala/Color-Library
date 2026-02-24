@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Library</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">Color Library</div>
+  <div class="hamburger">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">colors</a></li>
+   <li><a href="#pallets">Palettes</a></li>
+  </ul>
+</nav>
+
+<!-- Home Section -->
+<section id="home" class="section">
+  <h1>Welcome to Color Library</h1>
+  <p>Discover the best color palettes for your designs!</p>
+</section>
+
+<section class="pallets" id="pallets">
+    <p>palettes</p>
+<div class="palettes-wrapper" id="palettes-wrapper">
+  <!-- JS هيضيف كل اللوحات هنا -->
+</div>
+</section>
+
+<!-- Palettes Section -->
+<section id="palettes" class="section">
+  <h2>Color Palettes</h2>
+  <div class="palettes-container" id="palettes-container">
+    <!-- JS سيضع الألوان هنا -->
+  </div>
+</section>
+
+
+
+
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <h3>Color Library</h3>
+      <p>Discover beautiful and modern color palettes for your next design.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#pallets">Palettes</a>
+    </div>
+
+    <div class="footer-social">
+      <h4>Follow</h4>
+      <div class="social-icons">
+        <span>🎨</span>
+        <span>💙</span>
+        <span>✨</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Color Library — All rights reserved</p>
+  </div>
+</footer>
+
+
+
+<script href="script.js">// Hamburger toggle
+const hamburger = document.querySelector(".hamburger");
+const navLinks = document.querySelector(".nav-links");
+
+hamburger.addEventListener("click", ()=>{
+  navLinks.classList.toggle("active");
+  hamburger.classList.toggle("active");
+});
+
+// Palettes Data مع 100 لون إضافي جديد
+const palettes = [
+    
+  { name: "Sunset", colors: ["#FF5E5B","#D8D8D8","#FFED66"] },
+  { name: "Ocean", colors: ["#006994","#00A8E8","#00FFAB"] },
+  { name: "Forest", colors: ["#2E4600","#486B00","#A2C523"] },
+  { name: "Candy", colors: ["#FF6B6B","#FFD93D","#6BCB77"] },
+  { name: "Violet Dream", colors: ["#8E44AD","#9B59B6","#BB8FCE"] },
+  { name: "Rare Collection", colors: [
+    "#F0F8FF","#FAEBD7","#7FFFD4","#FFE4C4","#8A2BE2","#A52A2A","#DEB887","#5F9EA0",
+    "#7FFF00","#D2691E","#FF7F50","#6495ED","#FFF8DC","#DC143C","#00FFFF","#00008B",
+    "#008B8B","#B8860B","#A9A9A9","#006400","#BDB76B","#8B008B","#556B2F","#FF8C00",
+    "#9932CC","#8B0000","#E9967A","#8FBC8F","#483D8B","#2F4F4F","#00CED1","#9400D3",
+    "#FF1493","#00BFFF","#696969","#1E90FF","#B22222","#FFFAF0","#228B22","#FF00FF",
+    "#DCDCDC","#F8F8FF","#FFD700","#DAA520","#808080","#008000","#ADFF2F","#F0FFF0",
+    "#FF69B4","#CD5C5C","#4B0082","#FFFFF0","#F0E68C","#E6E6FA","#FFF0F5","#7CFC00",
+    "#FFFACD","#ADD8E6","#F08080","#E0FFFF","#FAFAD2","#D3D3D3","#90EE90","#FFB6C1",
+    "#FFA07A","#20B2AA","#87CEFA","#778899","#B0C4DE","#FFFFE0","#00FF00","#32CD32",
+    "#FAF0E6","#66CDAA","#0000CD","#BA55D3","#9370DB","#3CB371","#7B68EE","#00FA9A",
+    "#48D1CC","#C71585","#191970","#F5FFFA","#FFE4E1","#FFE4B5","#FFDEAD","#000080",
+    "#FDF5E6","#808000","#6B8E23","#FFA500","#FF4500","#DA70D6","#EEE8AA","#98FB98",
+    "#AFEEEE","#DB7093","#FFEFD5","#FFDAB9","#CD853F","#FFC0CB","#DDA0DD","#B0E0E6",
+    // 100 لون إضافي جديد نادر
+    "#FFFAFA","#F0FFF0","#F5FFFA","#F0F8FF","#FAEBD7","#7FFFD4","#FFE4E1","#FFE4B5",
+    "#FFDEAD","#000080","#00008B","#0000CD","#0000FF","#006400","#008000","#008080",
+    "#00CED1","#00FA9A","#00FF00","#00FF7F","#191970","#1E90FF","#20B2AA","#228B22",
+    "#2E8B57","#2F4F4F","#32CD32","#3CB371","#40E0D0","#4169E1","#4682B4","#483D8B",
+    "#48D1CC","#4B0082","#556B2F","#5F9EA0","#6495ED","#66CDAA","#6A5ACD","#6B8E23",
+    "#708090","#778899","#7B68EE","#7CFC00","#7FFF00","#800000","#800080","#808000",
+    "#808080","#87CEEB","#87CEFA","#8A2BE2","#8B0000","#8B008B","#8B4513","#8FBC8F",
+    "#90EE90","#9370DB","#9400D3","#98FB98","#98FF98","#9932CC","#9ACD32","#A0522D",
+    "#A52A2A","#A9A9A9","#ADD8E6","#ADFF2F","#AFEEEE","#B0C4DE","#B0E0E6","#B22222",
+    "#BA55D3","#BC8F8F","#BDB76B","#C71585","#CD5C5C","#CD853F","#D2691E","#D2B48C",
+    "#D3D3D3","#D8BFD8","#DA70D6","#DAA520","#DB7093","#DC143C","#DDA0DD","#DEB887",
+    "#E0FFFF","#E6E6FA","#E9967A","#EE82EE","#EEE8AA","#F08080","#F0E68C","#F0FFF0",
+    "#F0F8FF","#F5F5DC","#F5FFFA","#F8F8FF","#FA8072","#FAEBD7","#FAF0E6","#FF0000"
+  ]},
+    { name: "Red Shades", colors: [
+    "#FF0000","#FF1111","#FF2222","#FF3333","#FF4444","#FF5555","#FF6666","#FF7777","#FF8888","#FF9999",
+    "#FFAAAA","#FFBBBB","#FFCCCC","#FFDDDD","#FFEEEE","#FF1010","#FF2020","#FF3030","#FF4040","#FF5050",
+    "#FF6060","#FF7070","#FF8080","#FF9090","#FFA0A0","#FFB0B0","#FFC0C0","#FFD0D0","#FFE0E0","#FFF0F0",
+    "#FF1A1A","#FF2B2B","#FF3C3C","#FF4D4D","#FF5E5E","#FF6F6F","#FF7F7F","#FF8F8F","#FF9F9F","#FFAFBF",
+    "#FFBFBF","#FFCFDF","#FFDFEF","#FFEFEF","#FFFFF0","#FFFAFA","#FFEEE0","#FFE5E5","#FFD6D6","#FFC7C7",
+    "#FFB8B8","#FFA9A9","#FF9A9A","#FF8B8B","#FF7C7C","#FF6D6D","#FF5E5E","#FF4F4F","#FF4040","#FF3131",
+    "#FF2222","#FF1313","#FF0404","#FF0F0F","#FF1F1F","#FF2F2F","#FF3F3F","#FF4F4F","#FF5F5F","#FF6F6F",
+    "#FF7F7F","#FF8F8F","#FF9F9F","#FFAFAF","#FFBFBF","#FFCFDF","#FFDFEF","#FFEFEF","#FFF0F0","#FFF5F5"
+  ]},
+    { name: "Black Shades", colors: [
+    "#000000","#0A0A0A","#141414","#1E1E1E","#282828","#323232","#3C3C3C","#464646","#505050","#5A5A5A",
+    "#646464","#6E6E6E","#787878","#828282","#8C8C8C","#969696","#A0A0A0","#AAAAAA","#B4B4B4","#BEBEBE",
+    "#C8C8C8","#D2D2D2","#DCDCDC","#E6E6E6","#F0F0F0","#0F0F0F","#1F1F1F","#2F2F2F","#3F3F3F","#4F4F4F",
+    "#5F5F5F","#6F6F6F","#7F7F7F","#8F8F8F","#9F9F9F","#AFAFAF","#BFBFBF","#CFCFCF","#DFDFDF","#EFEFEF",
+    "#010101","#020202","#030303","#040404","#050505","#060606","#070707","#080808","#090909","#0B0B0B",
+    "#0C0C0C","#0D0D0D","#0E0E0E","#0F0F0F","#101010","#111111","#121212","#131313","#141414","#151515",
+    "#161616","#171717","#181818","#191919","#1A1A1A","#1B1B1B","#1C1C1C","#1D1D1D","#1E1E1E","#1F1F1F",
+    "#202020","#212121","#222222","#232323","#242424","#252525","#262626","#272727","#282828","#292929"
+  ]},
+  { name: "Blue Shades", colors: [
+    "#0000FF","#0011FF","#0022FF","#0033FF","#0044FF","#0055FF","#0066FF","#0077FF","#0088FF","#0099FF",
+    "#00AAFF","#00BBFF","#00CCFF","#00DDFF","#00EEFF","#0010FF","#0020FF","#0030FF","#0040FF","#0050FF",
+    "#0060FF","#0070FF","#0080FF","#0090FF","#00A0FF","#00B0FF","#00C0FF","#00D0FF","#00E0FF","#00F0FF",
+    "#1010FF","#2020FF","#3030FF","#4040FF","#5050FF","#6060FF","#7070FF","#8080FF","#9090FF","#A0A0FF",
+    "#B0B0FF","#C0C0FF","#D0D0FF","#E0E0FF","#F0F0FF","#1111FF","#2222FF","#3333FF","#4444FF","#5555FF",
+    "#6666FF","#7777FF","#8888FF","#9999FF","#AAAAFF","#BBBBFF","#CCCCFF","#DDDDFF","#EEEEFF","#FFFFFE",
+    "#0000EE","#0000DD","#0000CC","#0000BB","#0000AA","#000099","#000088","#000077","#000066","#000055",
+    "#000044","#000033","#000022","#000011","#00000F","#00000E","#00000D","#00000C","#00000B","#00000A",
+    "#000009","#000008","#000007","#000006","#000005","#000004","#000003","#000002","#000001","#000000"
+  ]}
+  
+];
+
+
+// Inject colors individually
+const container = document.getElementById("palettes-container");
+palettes.forEach(p => {
+  p.colors.forEach(color => {
+    const div = document.createElement("div");
+    div.classList.add("color-box");
+    div.style.backgroundColor = color;
+    div.innerText = color;
+    div.addEventListener("click", () => {
+      navigator.clipboard.writeText(color);
+      alert(`Copied color: ${color}`);
+    });
+    container.appendChild(div);
+  });
+});
+
+
+
+
+const palettesData = [
+  ["#001F54","#0092C3","#00C6E0","#FAF0D6"],
+  ["#FFFBEA","#FFC8A2","#FFA6A6","#FF78A0"],
+  ["#8000FF","#B300FF","#FF00B3","#FF8A65"],
+  ["#0A5E1E","#3F7B4D","#B2AF74","#F2E8C3"],
+
+  // ⭐ 15 palettes جديدة متناسقة
+  ["#2E294E","#541388","#F1E9DA","#FFD400"],
+  ["#0B132B","#1C2541","#3A506B","#5BC0BE"],
+  ["#F72585","#B5179E","#7209B7","#560BAD"],
+  ["#264653","#2A9D8F","#E9C46A","#F4A261"],
+  ["#03045E","#0077B6","#00B4D8","#90E0EF"],
+  ["#2B2D42","#8D99AE","#EDF2F4","#EF233C"],
+  ["#335C67","#FFF3B0","#E09F3E","#9E2A2B"],
+  ["#22223B","#4A4E69","#9A8C98","#C9ADA7"],
+  ["#004E64","#00A5CF","#9FFFCB","#25A18E"],
+  ["#3D5A80","#98C1D9","#E0FBFC","#EE6C4D"],
+  ["#540B0E","#9E2A2B","#E09F3E","#FFF3B0"],
+  ["#1B4332","#2D6A4F","#52B788","#B7E4C7"],
+  ["#14213D","#FCA311","#E5E5E5","#FFFFFF"],
+  ["#3A0CA3","#4361EE","#4CC9F0","#F72585"],
+  ["#283618","#606C38","#DDA15E","#FEFAE0"],
+  // ⭐ 40 palettes إضافية
+["#F94144","#F3722C","#F8961E","#F9844A"],
+["#F9C74F","#90BE6D","#43AA8B","#577590"],
+["#277DA1","#577590","#4D908E","#43AA8B"],
+["#F72585","#7209B7","#3A0CA3","#4361EE"],
+["#4CC9F0","#4895EF","#4361EE","#3F37C9"],
+["#22223B","#4A4E69","#9A8C98","#C9ADA7"],
+["#F2E9E4","#C9ADA7","#9A8C98","#4A4E69"],
+["#006D77","#83C5BE","#EDF6F9","#FFDDD2"],
+["#E29578","#FFDDD2","#EDF6F9","#83C5BE"],
+["#2B2D42","#8D99AE","#EDF2F4","#EF233C"],
+["#D62828","#F77F00","#FCBF49","#EAE2B7"],
+["#003049","#D62828","#F77F00","#FCBF49"],
+["#264653","#2A9D8F","#E9C46A","#F4A261"],
+["#E76F51","#F4A261","#E9C46A","#2A9D8F"],
+["#03045E","#023E8A","#0077B6","#00B4D8"],
+["#90E0EF","#CAF0F8","#00B4D8","#0077B6"],
+["#1B4332","#2D6A4F","#52B788","#74C69D"],
+["#95D5B2","#B7E4C7","#D8F3DC","#40916C"],
+["#14213D","#FCA311","#E5E5E5","#FFFFFF"],
+["#000000","#14213D","#FCA311","#E5E5E5"],
+["#335C67","#FFF3B0","#E09F3E","#9E2A2B"],
+["#540B0E","#9E2A2B","#E09F3E","#FFF3B0"],
+["#3D5A80","#98C1D9","#E0FBFC","#EE6C4D"],
+["#EE6C4D","#E0FBFC","#98C1D9","#3D5A80"],
+["#004E64","#00A5CF","#9FFFCB","#25A18E"],
+["#25A18E","#9FFFCB","#00A5CF","#004E64"],
+["#3A0CA3","#4361EE","#4CC9F0","#F72585"],
+["#F72585","#4CC9F0","#4361EE","#3A0CA3"],
+["#283618","#606C38","#DDA15E","#FEFAE0"],
+["#FEFAE0","#DDA15E","#606C38","#283618"],
+["#2E294E","#541388","#F1E9DA","#FFD400"],
+["#FFD400","#F1E9DA","#541388","#2E294E"],
+["#0B132B","#1C2541","#3A506B","#5BC0BE"],
+["#5BC0BE","#3A506B","#1C2541","#0B132B"],
+["#F94144","#F3722C","#90BE6D","#577590"],
+["#277DA1","#90BE6D","#F9C74F","#F94144"],
+["#118AB2","#06D6A0","#FFD166","#EF476F"],
+["#073B4C","#118AB2","#06D6A0","#FFD166"],
+["#EF476F","#FFD166","#06D6A0","#118AB2"],
+["#073B4C","#EF476F","#FFD166","#06D6A0"],
+// ⭐ 50 palettes إضافية متناسقة
+["#FF6F61","#6B5B95","#88B04B","#F7CAC9"],
+["#92A8D1","#034F84","#F7786B","#DEEAEE"],
+["#B565A7","#009B77","#DD4124","#D65076"],
+["#45B8AC","#EFC050","#5B5EA6","#9B2335"],
+["#DFCFBE","#55B4B0","#E15D44","#7FCDCD"],
+["#BC243C","#C3447A","#98B4D4","#FFB347"],
+["#6C5B7B","#C06C84","#F67280","#F8B195"],
+["#355C7D","#6C5B7B","#C06C84","#F67280"],
+["#99B898","#FECEAB","#FF847C","#E84A5F"],
+["#2A363B","#99B898","#FECEAB","#FF847C"],
+["#E27D60","#85DCB","#E8A87C","#C38D9E"],
+["#41B3A3","#E27D60","#85DCB","#E8A87C"],
+["#FBEEC1","#FAD02C","#F8AFA6","#F76C6C"],
+["#24305E","#374785","#A8D0E6","#F76C6C"],
+["#374785","#24305E","#F8E9A1","#F76C6C"],
+["#A1C181","#619B8A","#233D4D","#FE7F2D"],
+["#FE7F2D","#FCCA46","#A1C181","#619B8A"],
+["#011627","#2EC4B6","#E71D36","#FF9F1C"],
+["#FF9F1C","#E71D36","#2EC4B6","#011627"],
+["#8E9AAF","#CBC0D3","#EFD3D7","#FEEAFA"],
+["#DEE2FF","#CDB4DB","#FFC8DD","#FFAFCC"],
+["#BDE0FE","#A2D2FF","#FFC8DD","#FFAFCC"],
+["#CDB4DB","#FFC8DD","#FFAFCC","#BDE0FE"],
+["#6D6875","#B5838D","#FFB4A2","#FFCDB2"],
+["#FFCDB2","#FFB4A2","#B5838D","#6D6875"],
+["#3C1642","#086375","#1DD3B0","#AFFC41"],
+["#AFFC41","#1DD3B0","#086375","#3C1642"],
+["#114B5F","#028090","#E4FDE1","#456990"],
+["#456990","#F45B69","#028090","#114B5F"],
+["#00A6FB","#0582CA","#006494","#003554"],
+["#051923","#003554","#006494","#0582CA"],
+["#F1FAEE","#E63946","#A8DADC","#457B9D"],
+["#457B9D","#1D3557","#E63946","#F1FAEE"],
+["#1D3557","#457B9D","#A8DADC","#F1FAEE"],
+["#F28482","#F6BD60","#84A59D","#F7EDE2"],
+["#F7EDE2","#F5CAC3","#84A59D","#F6BD60"],
+["#F5CAC3","#F28482","#F6BD60","#84A59D"],
+["#ED6A5A","#F4F1BB","#9BC1BC","#5CA4A9"],
+["#5CA4A9","#9BC1BC","#F4F1BB","#ED6A5A"],
+["#E36414","#FB8B24","#9A031E","#5F0F40"],
+["#5F0F40","#9A031E","#FB8B24","#E36414"],
+["#2B9348","#55A630","#80B918","#AACC00"],
+["#AACC00","#80B918","#55A630","#2B9348"],
+["#6A4C93","#1982C4","#8AC926","#FFCA3A"],
+["#FF595E","#FFCA3A","#8AC926","#1982C4"],
+["#1982C4","#6A4C93","#FF595E","#FFCA3A"],
+["#FFBE0B","#FB5607","#FF006E","#8338EC"],
+["#8338EC","#3A86FF","#FF006E","#FB5607"],
+["#3A86FF","#FFBE0B","#FB5607","#FF006E"],
+["#2F3E46","#354F52","#52796F","#84A98C"],
+// ⭐ 50 palettes جديدة
+["#26408B","#3A86FF","#A5BE00","#FF006E"],
+["#FF006E","#FFBE0B","#3A86FF","#8338EC"],
+["#3D348B","#7678ED","#F7B801","#F18701"],
+["#F35B04","#F18701","#F7B801","#7678ED"],
+["#2D3142","#4F5D75","#BFC0C0","#FFFFFF"],
+["#EF8354","#4F5D75","#2D3142","#BFC0C0"],
+["#0D3B66","#FAF0CA","#F4D35E","#EE964B"],
+["#F95738","#EE964B","#F4D35E","#0D3B66"],
+["#1A659E","#F7C59F","#F79D65","#F4845F"],
+["#F27059","#F4845F","#F79D65","#F7C59F"],
+["#23395B","#406E8E","#8EA8C3","#CBF7ED"],
+["#CBF7ED","#8EA8C3","#406E8E","#23395B"],
+["#FFB5A7","#FCD5CE","#F8EDEB","#F9DCC4"],
+["#FEC89A","#F9DCC4","#F8EDEB","#FCD5CE"],
+["#386641","#6A994E","#A7C957","#F2E8CF"],
+["#BC4749","#F2E8CF","#A7C957","#6A994E"],
+["#222E50","#007991","#439A86","#BCD8C1"],
+["#E9D985","#BCD8C1","#439A86","#007991"],
+["#F72585","#B5179E","#7209B7","#560BAD"],
+["#480CA8","#560BAD","#7209B7","#B5179E"],
+["#F1FAEE","#A8DADC","#457B9D","#1D3557"],
+["#E63946","#1D3557","#457B9D","#A8DADC"],
+["#2EC4B6","#CBF3F0","#FFBF69","#FF9F1C"],
+["#FF9F1C","#FFBF69","#CBF3F0","#2EC4B6"],
+["#70E000","#38B000","#008000","#007200"],
+["#004B23","#007200","#008000","#38B000"],
+["#9D4EDD","#7B2CBF","#5A189A","#3C096C"],
+["#240046","#3C096C","#5A189A","#7B2CBF"],
+["#00F5D4","#0BBCD6","#3A86FF","#8338EC"],
+["#FF006E","#8338EC","#3A86FF","#0BBCD6"],
+["#2B2D42","#8D99AE","#EDF2F4","#D90429"],
+["#EF233C","#D90429","#EDF2F4","#8D99AE"],
+["#006466","#065A60","#0B525B","#144552"],
+["#1B3A4B","#144552","#0B525B","#065A60"],
+["#F4F1DE","#E07A5F","#3D405B","#81B29A"],
+["#F2CC8F","#81B29A","#3D405B","#E07A5F"],
+["#FF99C8","#FCF6BD","#D0F4DE","#A9DEF9"],
+["#E4C1F9","#A9DEF9","#D0F4DE","#FCF6BD"],
+["#C1121F","#780000","#003049","#669BBC"],
+["#FDF0D5","#669BBC","#003049","#780000"],
+["#0081A7","#00AFB9","#FDFCDC","#FED9B7"],
+["#F07167","#FED9B7","#FDFCDC","#00AFB9"],
+["#F72585","#4CC9F0","#4361EE","#3A0CA3"],
+["#7209B7","#3A0CA3","#4361EE","#4CC9F0"],
+["#06AED5","#086788","#F0C808","#DD1C1A"],
+["#F0C808","#06AED5","#DD1C1A","#086788"],
+["#2A9D8F","#264653","#E9C46A","#F4A261"],
+["#E76F51","#F4A261","#E9C46A","#264653"],
+["#118AB2","#073B4C","#FFD166","#EF476F"]
+];
+
+const wrapper = document.getElementById("palettes-wrapper");
+
+palettesData.forEach(palette => {
+  const card = document.createElement("div");
+  card.classList.add("palette-card");
+
+  const colorsDiv = document.createElement("div");
+  colorsDiv.classList.add("palette-colors");
+
+palette.forEach(color => {
+  const colorDiv = document.createElement("div");
+  colorDiv.classList.add("palette-color");
+  colorDiv.style.backgroundColor = color;
+
+  // إضافة كود اللون
+  const codeSpan = document.createElement("span");
+  codeSpan.classList.add("color-code");
+  codeSpan.textContent = color;
+
+  colorDiv.appendChild(codeSpan);
+  colorsDiv.appendChild(colorDiv);
+});
+
+const footer = document.createElement("div");
+footer.classList.add("palette-footer");
+
+let likes = 0;
+let liked = false;
+
+const likeSpan = document.createElement("span");
+likeSpan.style.cursor = "pointer";
+likeSpan.textContent = `🤍 ${likes}`;
+
+likeSpan.addEventListener("click", () => {
+  liked = !liked;
+
+  if (liked) {
+    likes++;
+    likeSpan.textContent = `❤️ ${likes}`;
+  } else {
+    likes--;
+    likeSpan.textContent = `🤍 ${likes}`;
+  }
+});
+
+footer.appendChild(likeSpan);
+
+
+
+  card.appendChild(colorsDiv);
+  card.appendChild(footer);
+  wrapper.appendChild(card);
+});
+</script>
+</body>
+</html>
